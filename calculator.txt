@@ -1,0 +1,63 @@
+КАЛЬКУЛЯТОР
+============
+
+Простой калькулятор на Python.
+Сохрани этот файл как calculator.py и запусти: python calculator.py
+
+
+# -*- coding: utf-8 -*-
+"""Простой калькулятор: +, -, *, /"""
+
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        raise ValueError("На ноль делить нельзя!")
+    return a / b
+
+OPERATIONS = {
+    "+": add,
+    "-": subtract,
+    "*": multiply,
+    "/": divide,
+}
+
+def calculator():
+    print("=== Калькулятор ===")
+    print("Операции: +  -  *  /")
+    print("Для выхода введите 'выход'")
+
+    while True:
+        try:
+            first = input("\nВведите первое число (или 'выход'): ").strip()
+            if first.lower() in ("выход", "exit", "quit", "q"):
+                print("До свидания!")
+                break
+
+            a = float(first.replace(",", "."))
+
+            op = input("Введите операцию (+, -, *, /): ").strip()
+            if op not in OPERATIONS:
+                print("Неизвестная операция. Допустимы только: + - * /")
+                continue
+
+            b = float(input("Введите второе число: ").replace(",", "."))
+
+            result = OPERATIONS[op](a, b)
+            print(f"\nРезультат: {a} {op} {b} = {result}")
+
+        except ValueError as e:
+            print(f"Ошибка: {e}")
+        except KeyboardInterrupt:
+            print("\nДо свидания!")
+            break
+
+if __name__ == "__main__":
+    calculator()
